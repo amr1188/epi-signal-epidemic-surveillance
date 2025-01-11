@@ -1,0 +1,70 @@
+# ============================================================
+#  Epi-Signal — .gitignore
+#  Keeps dependencies, build output, local databases, caches
+#  and every kind of secret out of version control.
+# ============================================================
+
+# ---------- Dependencies ----------
+node_modules/
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ---------- Build output ----------
+dist/
+dist-ssr/
+build/
+*.local
+
+# ---------- Environment & secrets ----------
+# Never commit real credentials. Only the *.example templates are tracked.
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---------- Databases & local data ----------
+*.db
+*.sqlite
+*.sqlite3
+backend/*.db
+backend/*.sqlite3
+
+# ---------- Tests & caches ----------
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+.cache/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---------- Editors & OS ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ---------- Misc ----------
+*.tmp
+tmp/

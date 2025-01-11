@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 14% 14%;
+    --muted-foreground: 215 12% 55%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Alert colors */
+    --alert-red: 0 72% 51%;
+    --alert-orange: 25 95% 53%;
+    --alert-yellow: 45 93% 47%;
+    --alert-green: 142 71% 45%;
+    --alert-blue: 199 89% 48%;
+
+    /* Glow effects */
+    --glow-primary: 199 89% 48%;
+    --glow-danger: 0 72% 51%;
+
+    --sidebar-background: 220 20% 5%;
+    --sidebar-foreground: 210 20% 75%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 16% 12%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 14% 14%;
+    --sidebar-ring: 199 89% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl;
+    box-shadow: 0 0 30px -10px hsl(var(--glow-primary) / 0.08);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px -5px hsl(var(--glow-primary) / 0.3),
+                inset 0 0 15px -10px hsl(var(--glow-primary) / 0.1);
+  }
+
+  .risk-red {
+    @apply text-[hsl(var(--alert-red))];
+  }
+
+  .risk-orange {
+    @apply text-[hsl(var(--alert-orange))];
+  }
+
+  .risk-yellow {
+    @apply text-[hsl(var(--alert-yellow))];
+  }
+
+  .risk-green {
+    @apply text-[hsl(var(--alert-green))];
+  }
+
+  .bg-risk-red {
+    background-color: hsl(var(--alert-red));
+  }
+
+  .bg-risk-orange {
+    background-color: hsl(var(--alert-orange));
+  }
+
+  .bg-risk-yellow {
+    background-color: hsl(var(--alert-yellow));
+  }
+
+  .bg-risk-green {
+    background-color: hsl(var(--alert-green));
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold font-mono tracking-tight;
+  }
+
+  .pulse-dot {
+    @apply relative;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 hsl(var(--alert-red) / 0.6);
+    }
+    100% {
+      box-shadow: 0 0 0 12px hsl(var(--alert-red) / 0);
+    }
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      hsl(var(--glow-primary) / 0.03) 50%,
+      transparent 100%
+    );
+    animation: scan 4s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: hsl(220 20% 7%) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(0.6) saturate(0.3) hue-rotate(180deg) invert(1);
+}
+
+.leaflet-control-zoom a {
+  background: hsl(220 18% 10%) !important;
+  color: hsl(210 20% 92%) !important;
+  border-color: hsl(220 14% 18%) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(220 18% 10%) !important;
+  color: hsl(210 20% 92%) !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid hsl(220 14% 18%) !important;
+}
+
+.leaflet-popup-tip {
+  background: hsl(220 18% 10%) !important;
+}
