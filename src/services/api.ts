@@ -1,9 +1,13 @@
 /**
  * Epi-Signal API Service
  * Fetches data from the Python/FastAPI backend.
+ *
+ * By default requests go to the same origin (""), which works both behind the
+ * Vite dev proxy and when FastAPI serves the built SPA. Set VITE_API_URL to
+ * point at a different backend host.
  */
 
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+const API_BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
 
 async function apiFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`);

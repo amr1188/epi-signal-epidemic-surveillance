@@ -36,7 +36,11 @@ app = FastAPI(
 
 # Allowed browser origins for CORS. Override with a comma-separated list in
 # the ALLOWED_ORIGINS environment variable when deploying.
-DEFAULT_ALLOWED_ORIGINS = "http://localhost:8080,http://localhost:5173,http://127.0.0.1:8080"
+DEFAULT_ALLOWED_ORIGINS = (
+    "http://localhost:8080,http://127.0.0.1:8080,"
+    "http://localhost:5173,http://127.0.0.1:5173,"
+    "http://localhost:8000,http://127.0.0.1:8000"
+)
 
 
 def _allowed_origins() -> list[str]:

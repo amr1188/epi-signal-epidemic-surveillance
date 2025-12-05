@@ -387,7 +387,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 | Variable | Where | Default | Purpose |
 |----------|-------|---------|---------|
-| `VITE_API_URL` | frontend `.env` | `http://localhost:8000` | Backend base URL used by the SPA |
+| `VITE_API_URL` | frontend `.env` | *(same origin)* | Optional backend base URL; leave empty for same-origin `/api` requests |
 | `DATABASE_URL` | `backend/.env` | `sqlite:///…/epidemic.db` | SQLAlchemy connection string |
 | `KAGGLE_USERNAME` | `backend/.env` | — | Kaggle API username (optional) |
 | `KAGGLE_KEY` | `backend/.env` | — | Kaggle API key (optional) |
